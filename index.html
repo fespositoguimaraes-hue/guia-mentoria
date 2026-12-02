@@ -384,46 +384,11 @@
   .tpl-btn:hover{background:rgba(201,136,145,0.4);}
   .tpl-btn.disabled{background:none; border:1px dashed rgba(42,39,36,0.3); color:rgba(42,39,36,0.5); cursor:default;}
 
-  /* ---------- CARTÕES COM LINK (plataformas, equipamentos) ---------- */
-  .lk-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-  .lk-grid.one{grid-template-columns:1fr;}
-  .blk-p + .lk-grid{margin-top:16px;}
-  .lk-card{
-    background:var(--paper-card); border:1px solid var(--line); border-radius:8px; padding:18px 20px;
-    display:flex; flex-direction:column; gap:10px; min-width:0;
-  }
-  .lk-card.featured{border-color:var(--rec); box-shadow:inset 3px 0 0 var(--rec);}
-  .lk-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px;}
-  .lk-title{font-size:15.5px; font-weight:600; margin:0;}
-  .lk-badge{
-    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.03em; color:#4F5E49;
-    background:rgba(139,156,132,0.22); border:1px solid rgba(139,156,132,0.55);
-    padding:2px 8px; border-radius:999px; white-space:nowrap;
-  }
-  .lk-desc{font-size:13.5px; line-height:1.55; color:rgba(42,39,36,0.75); margin:0;}
-  .lk-tip{
-    font-size:13.5px; line-height:1.55; color:var(--graphite); margin:0;
-    padding-top:10px; border-top:1px dashed var(--line);
-  }
-  .lk-tip strong{font-weight:600;}
-  .lk-chips{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px;}
-  .lk-chips li{
-    font-size:11.5px; line-height:1.2; padding:4px 9px; border-radius:999px;
-    background:rgba(42,39,36,0.05); border:1px solid var(--line); color:rgba(42,39,36,0.7);
-  }
-  .lk-actions{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-top:auto; padding-top:2px;}
-  .lk-link{
-    font-size:13px; color:var(--graphite); text-decoration:none;
-    border-bottom:1px solid var(--rec); padding-bottom:1px;
-  }
-  .lk-link:hover{background:rgba(201,136,145,0.18);}
-  .lk-link:focus-visible{outline:2px solid var(--rec); outline-offset:3px;}
-
   @media (max-width:860px){
     .fmt-grid{grid-template-columns:1fr 1fr;}
   }
   @media (max-width:560px){
-    .fmt-grid, .tpl-grid, .lk-grid{grid-template-columns:1fr;}
+    .fmt-grid, .tpl-grid{grid-template-columns:1fr;}
   }
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important; transition:none !important;}
@@ -746,26 +711,6 @@
               ? `<a class="tpl-btn" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Abrir template</a>`
               : `<span class="tpl-btn disabled">Link em breve</span>`}
           </div>`).join('')}</div></section>`;
-      case 'linkcards': {
-        const intro = b.intro ? `<p class="blk-p">${b.intro}</p>` : '';
-        const cards = (b.items || []).map(t => {
-          const links = (t.links || []).filter(l => l && safeUrl(l.url));
-          const actions = links.length
-            ? links.map(l => l.style === 'link'
-                ? `<a class="lk-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${l.label} →</a>`
-                : `<a class="tpl-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('')
-            : (t.soon ? `<span class="tpl-btn disabled">${t.soon}</span>` : '');
-          return `
-          <div class="lk-card${t.featured ? ' featured' : ''}">
-            <div class="lk-head"><h3 class="lk-title">${t.title}</h3>${t.badge ? `<span class="lk-badge">${t.badge}</span>` : ''}</div>
-            <p class="lk-desc">${t.desc}</p>
-            ${t.tip ? `<p class="lk-tip"><strong>Dica:</strong> ${t.tip}</p>` : ''}
-            ${(t.chips && t.chips.length) ? `<ul class="lk-chips">${t.chips.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
-            ${actions ? `<div class="lk-actions">${actions}</div>` : ''}
-          </div>`;
-        }).join('');
-        return `<section class="blk">${title}${intro}<div class="lk-grid${b.cols === 1 ? ' one' : ''}">${cards}</div></section>`;
-      }
       case 'note':
         return `<div class="note">${b.text}</div>`;
       case 'video':
@@ -837,8 +782,6 @@
   ICONS['checklist-entrega'] = ICONS.checklist;
   ICONS.afiliados = '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>';
   ICONS.burocracia = '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>';
-  ICONS.plataformas = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/>';
-  ICONS.equipamentos = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8 21h8"/>';
   function sectionIconSVG(name){
     const path = ICONS[name] || ICONS.inicio;
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
